@@ -71,6 +71,13 @@ def validate(text):
         problems.append("length %d outside 1-700" % len(text))
     if "  " in text:
         problems.append("double space")
+    # Revision after the first local check: pin the letter's shape,
+    # not just the gate - three paragraphs and a closing full stop,
+    # so a future edit cannot quietly break the turn or the ending.
+    if len(text.split("\n\n")) != 3:
+        problems.append("letter is not three paragraphs")
+    if not text.endswith("."):
+        problems.append("letter does not end with a full stop")
     if any((ord(ch) < 32 and ch != "\n") or ord(ch) == 127
            for ch in text):
         problems.append("control character")
